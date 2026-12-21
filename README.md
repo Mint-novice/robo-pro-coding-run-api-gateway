@@ -1,107 +1,46 @@
-# ROBO Pro Coding Run API Gateway
+# ROBO Pro Coding · 工程工具
 
-[![tests](https://img.shields.io/badge/tests-13%20passed-brightgreen)](tests/)
-[![python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+用 Python 生成、检查和校验慧鱼 ROBO Pro Coding 的 `.ft` 工程，也可通过桌面桥接打开工程并生成 Python 代码。
 
-**Targets ROBO Pro Coding 6.5.4** (Electron 31.7.7, TXT 4.0). Block ids and generator output are a
-snapshot of that build; re-export with `bridge/dumpblocks.js` after an upgrade.
+**适用版本**　ROBO Pro Coding 6.5.4 · Python 3.9+ · 桌面桥接支持 Windows
 
-Generate, validate and drive **fischertechnik ROBO Pro Coding** projects (`.ft`) from Python.
-A `.ft` file is a ZIP of JSON metadata, Blockly XML and Python — so a robot program can be
-produced, diffed and tested like source code.
+[快速开始](#快速开始) · [示例工程](examples/) · [English](README.en.md)
+
+## 快速开始
+
+在仓库目录安装命令行工具 `ftg`，生成并校验一个 M1 电机示例。
 
 ```bash
-pip install -e .
-ftg gen motor-run --name Motor_Run --speed 512    # motor on M1 turns forever
-ftg verify Motor_Run.ft --strict                  # container, XML, block names, syntax
+python -m pip install -e .
+ftg gen motor-run --name Motor_Run --speed 512
+ftg verify Motor_Run.ft --strict
 ```
 
-## CLI
+校验通过后，可在 ROBO Pro Coding 中打开 `Motor_Run.ft` 查看积木。
 
-| command | purpose |
-|---|---|
-| `ftg gen motor-run\|led-blink\|led-on\|python` | generate a ready-to-open project |
-| `ftg verify FILE --strict` | offline validation (see below) |
-| `ftg info FILE` · `ftg ls` | structure and metadata |
-| `ftg extract` · `pack` · `get` · `put` · `config` | entry-level editing |
-| `ftg blocks motor` | search the 314-block catalog |
+## 功能范围
 
-No third-party dependencies; Python 3.9+.
+| 功能 | 说明 |
+| --- | --- |
+| 生成与编辑 | 从命令行或 Python API 创建工程，也可解包、修改并重新打包 |
+| 检查与校验 | 查看工程元数据、查询积木目录，检查工程结构、Blockly XML 和 Python 语法 |
+| 桌面桥接 | 在 Windows 客户端打开工程，读取工作区并调用应用内的 Python 生成器 |
 
-## API
+## 文档
 
-```python
-from ftgateway import build_motor_run, verify
-from ftgateway.blocks import ProjectBuilder
+| 文档 | 内容 |
+| --- | --- |
+| [使用详解](README.zh-CN.md) | 命令行、Python API 与验证记录 |
+| [工程格式](docs/format.md) | `.ft` 中的元数据、积木与 Python 文件 |
+| [积木参考](docs/blocks.md) | 积木字段、输入和控制器端口 |
+| [桌面桥接](docs/bridge.md) | 桥接设置与应用内验证 |
+| [排错指南](docs/troubleshooting.md) | 工程打开、积木生成与桥接的常见问题 |
+| [智能体使用说明](AGENTS.md) | 工程生成规则与校验流程 |
 
-build_motor_run("Motor_Run", speed=512).save("Motor_Run.ft")
-print(verify("Motor_Run.ft", strict=True))
+## 许可与声明
 
-b = ProjectBuilder("Conveyor")
-b.add_motor("M1")
-b.motor("M1", speed=300)
-b.wait(2)
-b.motor_off("M1")
-b.build().save("Conveyor.ft")
-```
+非官方社区项目。自编代码与文档采用 MIT 许可。积木目录等互操作性资料的权利说明见 [NOTICE](NOTICE.md)。[MIT 许可证](LICENSE)
 
-## AI agent
+## 相关项目
 
-Clone, then tell your agent:
-
-> Read `AGENTS.md`, then build and verify my `.ft` programs with `ftg`.
-
-`AGENTS.md` carries the format, the commands, the two silent-failure rules and the
-verification loop. The 314-block dictionary in `src/ftgateway/data/` is the source of truth.
-Optional skill: `./skills/install-skill.sh` (or `.ps1`).
-
-## Bridge (optional, Windows)
-
-Drives the installed application over the DevTools protocol — open a project, read the live
-workspace, let the app generate the Python.
-
-```powershell
-.\bridge\launch.ps1 -Port 9334          # clears ELECTRON_RUN_AS_NODE, own profile
-node bridge\setfile.js out.ft           # injects the file, no OS dialog
-node bridge\verify_in_app.js ctrl.blockly main.blockly
-node bridge\cdp.js shot proof.png
-```
-
-## Two failure modes it prevents
-
-| trap | symptom | rule |
-|---|---|---|
-| wrong statement input | loop looks empty, no error | `loop_endless` takes `DO`; `start_block` takes `statement` |
-| unmatched pin id | code becomes `-.set_speed(...)` | `instance_name_0` = `<controller-id>-<pin-block-id>` |
-
-Both are encoded in `src/ftgateway/blocks.py` and enforced by `ftg verify`.
-
-## Verified
-
-| layer | evidence |
-|---|---|
-| container / metadata | unit tests, extract→pack round-trip (app 6.5.4) |
-| block XML | parsed by the app's own Blockly inside the running process |
-| generated Python | produced by the app's `pythonGenerator` |
-| hardware | TXT 4.0: motor turns on M1, LED blinks on M1 |
-
-## Layout
-
-```
-src/ftgateway/      library + CLI          bridge/     DevTools bridge
-src/ftgateway/data/ block catalog+schema   docs/       format, bridge, blocks, troubleshooting
-examples/           3 openable .ft         tests/      13 unit tests
-```
-
-## Legal
-
-Unofficial third-party tool; no affiliation with or endorsement by fischertechnik GmbH or
-beemo GmbH. Code and docs: MIT. `data/*.json` is interoperability metadata exported from a
-locally installed application — UI wording and generated snippets belong to their owners and
-are **not** covered by the MIT grant ([NOTICE.md](NOTICE.md)). No binaries, firmware, assets or
-language packs are included. Back up your `.ft` files before using the bridge.
-
-## Roadmap
-
-`ftg upload` (run on the controller) · Python AST → blocks · sensor recipes.
+[ROBO Pro Coding · 简体中文界面](https://github.com/Mint-novice/robo-pro-coding-zh) — 为 Windows 桌面客户端提供简体中文界面。

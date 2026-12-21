@@ -1,8 +1,6 @@
-# ROBO Pro Coding Run API Gateway
+# ROBO Pro Coding · 工程工具使用详解
 
-[![tests](https://img.shields.io/badge/tests-13%20passed-brightgreen)](tests/)
-[![python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
-[![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+[项目首页](README.md) · [English](README.en.md)
 
 **目标版本：ROBO Pro Coding 6.5.4**（Electron 31.7.7, TXT 4.0）。块标识与生成代码是该版本的快照，
 软件升级后用 `bridge/dumpblocks.js` 重新导出。
