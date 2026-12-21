@@ -35,7 +35,7 @@ function connect(wsUrl) {
             pending.delete(mid);
             reject(new Error('timeout ' + method));
           }
-        }, 30000);
+        }, 30000).unref();
       });
     }
   });

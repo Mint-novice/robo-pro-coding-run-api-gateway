@@ -1,30 +1,37 @@
-﻿[build-system]
-requires = ["setuptools>=68", "wheel"]
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "robo-pro-coding-run-api-gateway"
-version = "0.1.0"
+dynamic = ["version"]
 description = "ROBO Pro Coding 6.5.4 (.ft) project toolkit + DevTools bridge"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { file = "LICENSE" }
+license = "MIT"
 license-files = ["LICENSE", "NOTICE.md"]
 authors = [{ name = "ftg contributors" }]
 keywords = ["fischertechnik", "robotics", "blockly", "education", "txt"]
 classifiers = [
   "Programming Language :: Python :: 3",
-  "License :: OSI Approved :: MIT License",
+
   "Operating System :: OS Independent",
   "Topic :: Education",
 ]
 
+[project.optional-dependencies]
+live = ["websocket-client>=1.6,<2"]
+mcp = ["websocket-client>=1.6,<2", "mcp>=1.9,<2; python_version >= '3.10'"]
+
 [project.urls]
-Homepage = "https://github.com/your-name/robo-pro-coding-run-api-gateway"
-Issues = "https://github.com/your-name/robo-pro-coding-run-api-gateway/issues"
+Homepage = "https://github.com/Mint-novice/robo-pro-coding-run-api-gateway"
+Issues = "https://github.com/Mint-novice/robo-pro-coding-run-api-gateway/issues"
 
 [project.scripts]
 ftg = "ftgateway.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "ftgateway.__version__"}
 
 [tool.setuptools]
 package-dir = { "" = "src" }
@@ -34,7 +41,7 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-"ftgateway.data" = ["*.json"]
+"ftgateway.data" = ["*.json", "*.js"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

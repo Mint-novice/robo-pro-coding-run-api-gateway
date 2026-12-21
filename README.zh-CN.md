@@ -1,8 +1,12 @@
 # ROBO Pro Coding Run API Gateway
 
-[![tests](https://img.shields.io/badge/tests-13%20passed-brightgreen)](tests/)
+[![tests](https://img.shields.io/badge/tests-16%20passed-brightgreen)](tests/)
 [![python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+桥的版本号与 ROBO Pro Coding 完整文件版本保持一致（6.5.4.2165）。同一软件版本下单独修订桥时使用 .postN 后缀。
+
+[实时积木编辑与 MCP 使用指南](docs/live.md) · 读取未保存的工作区、监听变化、修改和恢复单个字段。
 
 **目标版本：ROBO Pro Coding 6.5.4**（Electron 31.7.7, TXT 4.0）。块标识与生成代码是该版本的快照，
 软件升级后用 `bridge/dumpblocks.js` 重新导出。

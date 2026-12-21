@@ -14,6 +14,7 @@ children, which is why :mod:`ftgateway.verify` checks it.
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -284,7 +285,29 @@ class ProjectBuilder:
 
     # -- output -------------------------------------------------------------
     def main_blockly(self, loop: bool = True) -> str:
-        body = "\n".join(self._main_blocks)
+        # Blockly accepts only one child per statement. Chain subsequent
+        # actions and disambiguate the repeated IDs of template shadows.
+        root = tail = None
+        used = set()
+        for xml in self._main_blocks:
+            node = ET.fromstring(xml)
+            for item in node.iter():
+                if 'id' in item.attrib:
+                    base = key = item.get('id')
+                    suffix = 1
+                    while key in used:
+                        suffix += 1
+                        key = f"{base}_{suffix}"
+                    used.add(key)
+                    item.set('id', key)
+            if root is None:
+                root = node
+            else:
+                ET.SubElement(tail, "next").append(node)
+            tail = node
+            while tail.find("next/block") is not None:
+                tail = tail.find("next/block")
+        body = ET.tostring(root, encoding="unicode") if root is not None else ""
         inner = loop_endless(body) if loop else body
         return f"{XML_HEAD}\n{start_block(inner)}\n</xml>\n"
 

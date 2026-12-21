@@ -27,7 +27,7 @@ function connect(u) {
       return new Promise((resolve, reject) => {
         pending.set(mid, { resolve, reject });
         ws.send(JSON.stringify({ id: mid, method, params }));
-        setTimeout(() => { if (pending.has(mid)) { pending.delete(mid); reject(new Error('timeout ' + method)); } }, 30000);
+        setTimeout(() => { if (pending.has(mid)) { pending.delete(mid); reject(new Error('timeout ' + method)); } }, 30000).unref();
       });
     }
   });

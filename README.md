@@ -1,8 +1,12 @@
 # ROBO Pro Coding Run API Gateway
 
-[![tests](https://img.shields.io/badge/tests-13%20passed-brightgreen)](tests/)
+[![tests](https://img.shields.io/badge/tests-16%20passed-brightgreen)](tests/)
 [![python](https://img.shields.io/badge/python-3.9%2B-blue)](pyproject.toml)
 [![license](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+The package version follows the full ROBO Pro Coding file version (6.5.4.2165). Bridge-only patches use a .postN suffix.
+
+[Live Blockly editing and MCP](docs/live.md) · Read, watch, edit and restore individual fields in the desktop app.
 
 **Targets ROBO Pro Coding 6.5.4** (Electron 31.7.7, TXT 4.0). Block ids and generator output are a
 snapshot of that build; re-export with `bridge/dumpblocks.js` after an upgrade.

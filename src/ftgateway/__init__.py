@@ -23,7 +23,7 @@ from .blocks import (
 )
 from .verify import verify, VerifyResult
 
-__version__ = "0.1.0"
+__version__ = "6.5.4.2165"
 
 __all__ = [
     "Project",

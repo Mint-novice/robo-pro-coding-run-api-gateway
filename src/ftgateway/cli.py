@@ -193,7 +193,7 @@ def build_parser() -> argparse.ArgumentParser:
         prog="ftg",
         description="Fischertechnik ROBO Pro Coding (.ft) project toolkit",
     )
-    app = catalog().get("appVersion", "unknown")
+    app = __version__.split(".post", 1)[0]
     parser.add_argument(
         "--version", action="version", version=f"ftg {__version__} (ROBO Pro Coding {app})"
     )
@@ -267,6 +267,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--limit", type=int, default=40)
     p.set_defaults(func=cmd_blocks)
 
+    from .live import register
+    register(sub)
     return parser
 
 
