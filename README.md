@@ -4,6 +4,8 @@
 
 **适用版本**　ROBO Pro Coding 6.5.4 · Python 3.9+ · 桌面桥接支持 Windows
 
+项目版本跟随 ROBO Pro Coding 的官方软件版本，当前为 `6.5.4`。
+
 [快速开始](#快速开始) · [示例工程](examples/) · [English](README.en.md)
 
 ## 快速开始

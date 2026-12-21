@@ -4,6 +4,8 @@ Generate, inspect, and validate fischertechnik ROBO Pro Coding projects (`.ft`) 
 
 **Compatibility**  ROBO Pro Coding 6.5.4 · Python 3.9+ · Windows for the desktop bridge
 
+The project version follows the official ROBO Pro Coding version, currently `6.5.4`.
+
 [Quick start](#quick-start) · [Example projects](examples/) · [简体中文](README.md)
 
 ## Quick start
